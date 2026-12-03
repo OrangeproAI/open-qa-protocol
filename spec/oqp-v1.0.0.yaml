@@ -12,7 +12,7 @@ info:
     url: https://orangepro.ai
 servers:
   - url: https://api.orangepro.ai/v1/oqp
-    description: OrangePro Cloud Implementation
+    description: Example implementation (OrangePro Cloud)
   - url: http://localhost:8182/v1/oqp
     description: Local VPC Orchestrator
 tags:

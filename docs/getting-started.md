@@ -4,7 +4,7 @@ Welcome to the Open QA Protocol (OQP). This guide will help you understand how t
 
 ## For Server Implementers
 
-If you are building a QA tool, testing framework, or Knowledge Graph (like OrangePro), you should implement the OQP server specification.
+If you are building a QA tool, testing framework, or Knowledge Graph (OrangePro is one example implementation), you should implement the OQP server specification.
 
 ### Step 1: Expose the Discovery Endpoint
 Your server must expose `GET /.well-known/oqp`. This endpoint returns a JSON manifest declaring the capabilities your server supports.
