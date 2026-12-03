@@ -23,3 +23,12 @@ OQP defines four levels of the Green Contract:
 Not all OQP servers are created equal. A basic open-source implementation might only support `context.read`. A fuller implementation (OrangePro is one example implementation) might support `verification.execute` and custom extensions like `com.orangepro.wind_tunnel`.
 
 Agents use the `/.well-known/oqp` endpoint to discover what the server is capable of, allowing for graceful degradation if a feature is missing.
+
+## 5. Polling a Verification Job
+`POST /verification/execute` accepts the work and answers `202` with a `job_id` and the `status_url` of the job; it does not wait for the verification. The client then polls `GET /verification/jobs/{job_id}`, which is the path `status_url` points to:
+
+*   `queued` and `running` are not final: poll again, with a backoff of your own.
+*   `completed` carries the `verdict`: `SHIP` when the Green Contract was met, `NO_SHIP` when it was not.
+*   `failed` means the verification agent could not finish, and `error` says why.
+
+The job also carries the `green_contract_level` it was asked to reach, so a client can tell a `SHIP` at `TARGETED_TESTS` from one at `MERGE_READY`.

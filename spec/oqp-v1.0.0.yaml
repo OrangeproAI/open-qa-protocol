@@ -116,6 +116,33 @@ paths:
                   status_url:
                     type: string
                     format: uri
+                    description: The URL of this job's status, `GET /verification/jobs/{job_id}`.
+
+  /verification/jobs/{job_id}:
+    get:
+      tags:
+        - Verification
+      summary: Poll the status of a verification job
+      description: >
+        Returns the state of a job that `POST /verification/execute` accepted, and its verdict once the
+        verification agent has finished. A client polls this path (or the `status_url` the job returned, which
+        points to it) until `status` is `completed` or `failed`: `queued` and `running` are not final.
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: The `job_id` that `POST /verification/execute` returned.
+      responses:
+        '200':
+          description: The state of the job
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobStatus'
+        '404':
+          description: No job has this ID, or the server no longer keeps it
 
 components:
   schemas:
@@ -211,3 +238,55 @@ components:
           type: string
           enum: [TARGETED_TESTS, PACKAGE, WORKSPACE, MERGE_READY]
           description: The required level of verification success before the agent returns a SHIP verdict.
+
+    JobStatus:
+      type: object
+      required:
+        - job_id
+        - status
+      properties:
+        job_id:
+          type: string
+        status:
+          type: string
+          enum: [queued, running, completed, failed]
+          description: >
+            Where the job is. `queued` and `running` are not final, and the client polls again; `completed`
+            means the verification agent finished, and `verdict` says whether the Green Contract was met;
+            `failed` means it could not finish, and `error` says why.
+        verdict:
+          type: string
+          enum: [SHIP, NO_SHIP]
+          description: >
+            The final verdict, present when `status` is `completed`. `SHIP` means the Green Contract was met.
+        green_contract_level:
+          type: string
+          enum: [TARGETED_TESTS, PACKAGE, WORKSPACE, MERGE_READY]
+          description: The level this job was asked to reach, as `POST /verification/execute` was given it.
+        progress:
+          type: object
+          description: How far the agent has got, while the job runs.
+          properties:
+            phase:
+              type: string
+              example: generating tests
+            percent:
+              type: number
+              format: float
+              minimum: 0
+              maximum: 100
+        submitted_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+          description: When the job reached `completed` or `failed`.
+        error:
+          type: object
+          description: Why a `failed` job failed.
+          properties:
+            code:
+              type: string
+            message:
+              type: string
