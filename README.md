@@ -34,6 +34,7 @@ OQP defines four primary interactions:
 | `GET /context/workflows/{id}` | Returns semantic business rules and historical incidents for a workflow. | Coding Agents (via MCP) |
 | `POST /verification/assess-risk` | Submits a PR diff and returns a risk score, impacted workflows, and coverage gaps. | CI/CD Pipelines |
 | `POST /verification/execute` | Triggers an autonomous sandboxed testing agent to verify a change. | Engineering Managers / Release Gates |
+| `GET /verification/jobs/{job_id}` | Polls a job that `execute` accepted, and returns its verdict once the verification is done. | CI/CD Pipelines |
 
 ## How it Works (The Agentic Flow)
 
