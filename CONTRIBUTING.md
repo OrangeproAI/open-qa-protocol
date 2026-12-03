@@ -40,7 +40,7 @@ If an extension becomes widely adopted by the community, we may propose pulling 
 
 ## Code of Conduct
 
-By participating in this project, you agree to abide by our Code of Conduct. We expect all contributors to be respectful, inclusive, and constructive in their interactions.
+By participating in this project, you agree to abide by [Code of Conduct](CODE_OF_CONDUCT.md). We expect all contributors to be respectful, inclusive, and constructive in their interactions.
 
 ## License Agreement
 
