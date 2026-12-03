@@ -20,6 +20,6 @@ OQP defines four levels of the Green Contract:
 *   `MERGE_READY`: All business workflows impacted by the change have been verified end-to-end, and no semantic regressions were found.
 
 ## 4. Capability Negotiation
-Not all OQP servers are created equal. A basic open-source implementation might only support `context.read`. An enterprise implementation (like OrangePro) might support `verification.execute` and custom extensions like `com.orangepro.wind_tunnel`.
+Not all OQP servers are created equal. A basic open-source implementation might only support `context.read`. A fuller implementation (OrangePro is one example implementation) might support `verification.execute` and custom extensions like `com.orangepro.wind_tunnel`.
 
 Agents use the `/.well-known/oqp` endpoint to discover what the server is capable of, allowing for graceful degradation if a feature is missing.

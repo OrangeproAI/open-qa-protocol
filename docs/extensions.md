@@ -10,7 +10,7 @@ An extension is a custom capability that an OQP server implements. It is not par
 
 ### 1. Reverse-Domain Naming
 To prevent naming collisions, all extensions must use reverse-domain naming. 
-* If OrangePro creates a custom Wind Tunnel simulation capability, it should be named `com.orangepro.simulation.wind_tunnel`.
+* If an implementer such as OrangePro (one example implementation) creates a custom Wind Tunnel simulation capability, it should be named `com.orangepro.simulation.wind_tunnel`.
 * If Sentry creates an incident context capability, it should be named `com.sentry.incident_context`.
 
 ### 2. Advertising Extensions
